@@ -28,6 +28,14 @@ test('ERP 借支列印套用簽核式申請單並載入新版快取',async()=>{
   const advance=app.slice(app.indexOf('function printAdvance(row)'),app.indexOf('function printCashReceipt('));
   assert.equal((advance.match(/class="sheet"/g)||[]).length,2);
   assert.equal((advance.match(/<h3>付款紀錄<\/h3>/g)||[]).length,2);
+  assert.equal((advance.match(/<th>薪資帳戶<\/th>/g)||[]).length,2);
+  assert.match(advance,/bankMaster\?\.find\(String\(employee\?\.bank_code/);
+  assert.match(advance,/employee\?\.bank_branch/);
+  assert.match(advance,/employee\?\.bank_account_no/);
+  assert.match(advance,/領現（薪資帳戶不適用）/);
+  assert.match(advance,/銀行：\$\{bankName\|\|/);
+  assert.match(advance,/分行：\$\{employee\?\.bank_branch\|\|/);
+  assert.match(advance,/帳號：\$\{employee\?\.bank_account_no\|\|/);
   assert.doesNotMatch(advance,/class="payment-record"|核辦情況|付款記錄/);
   assert.match(advance,/grid-template-rows:136mm 6mm 136mm/);
   assert.match(advance,/width:210mm;height:297mm;margin:0 auto;padding:9\.5mm 8mm/);
@@ -37,7 +45,7 @@ test('ERP 借支列印套用簽核式申請單並載入新版快取',async()=>{
   assert.match(app,/frame\.contentWindow\.print\(\)/);
   assert.match(index,/assets\/app\.js\?v=\d+/);
   assert.match(mobileHtml,/mobile-enhancements\.css\?v=15/);
-  assert.match(mobileHtml,/assets\/mobile\.js\?v=38/);
+  assert.match(mobileHtml,/assets\/mobile\.js\?v=41/);
   assert.match(adminWorker,/hongjia-admin-pwa-v\d+/);
   assert.match(employeeWorker,/hongjia-employee-pwa-v\d+/);
 });
