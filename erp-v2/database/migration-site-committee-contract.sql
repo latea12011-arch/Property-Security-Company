@@ -6,6 +6,10 @@ alter table public.sites
   add column if not exists committee_term_no integer check (committee_term_no is null or committee_term_no >= 1),
   add column if not exists owners_meeting_date date,
   add column if not exists regular_meeting_schedule text,
+  add column if not exists property_contract_price numeric(14,2) check (property_contract_price is null or property_contract_price >= 0),
+  add column if not exists security_contract_price numeric(14,2) check (security_contract_price is null or security_contract_price >= 0),
+  add column if not exists contract_tax_mode text not null default 'tax_included'
+    check (contract_tax_mode in ('tax_included','tax_excluded')),
   add column if not exists contract_start_date date,
   add column if not exists contract_end_date date,
   add column if not exists renewal_reminder_days integer not null default 90 check (renewal_reminder_days >= 0),
