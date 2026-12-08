@@ -135,7 +135,7 @@
       ['note','補充說明','textarea']
     ],
     termination_certificates: [
-      ['company_type','開立公司','select',true,[['security','紘嘉保全股份有限公司'],['property','紘嘉公寓大廈管理維護股份有限公司']]],
+      ['company_type','開立公司','select',true,[['security','紘嘉保全股份有限公司'],['property','紘嘉公寓大廈管理維護股份有限公司'],['riqing','日清和興業有限公司（統編 83100434）']]],
       ['employee_id','員工','relation:employees',true],['separation_date','離職日期','date',true],
       ['separation_reason','離職原因','select',true,[
         ['自願離職（勞工自行終止契約）','自願離職（勞工自行終止契約）'],
