@@ -10,6 +10,7 @@ test('2027 勞保與健保依官方級距及分項四捨五入計算',()=>{
   assert.throws(()=>grades.calculate({labor_insured_salary:30300,health_insured_salary:30900,health_dependents:0},'2027-01'));
   assert.throws(()=>grades.calculate({labor_insured_salary:30900,health_insured_salary:30900,health_dependents:0},'2026-12'));
   assert.deepEqual(grades.calculate({labor_insured_salary:0,health_insured_salary:0,health_dependents:0,employment_insurance:false},'2027-01'),{labor_insurance:0,health_insurance:0});
+  assert.deepEqual(grades.calculate({labor_insured_salary:11100,health_insured_salary:30900,health_dependents:0,employment_insurance:true},'2027-01'),{labor_insurance:288,health_insurance:479});
 });
 
 test('歷史設定依月份第一天選擇，不使用未生效的設定',()=>{

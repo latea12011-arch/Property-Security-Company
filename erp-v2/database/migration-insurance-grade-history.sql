@@ -1,6 +1,6 @@
 -- Preserve insurance selections by effective date; existing payroll records are untouched.
 begin;
-create table if not exists public.employee_insurance_grade_history (
+create table public.employee_insurance_grade_history (
   id uuid primary key default gen_random_uuid(),
   employee_id uuid not null references public.employees(id) on delete cascade,
   effective_date date not null,
@@ -15,13 +15,10 @@ create table if not exists public.employee_insurance_grade_history (
 
 alter table public.employee_insurance_grade_history enable row level security;
 grant select, insert, update on public.employee_insurance_grade_history to authenticated;
-drop policy if exists insurance_grade_read on public.employee_insurance_grade_history;
 create policy insurance_grade_read on public.employee_insurance_grade_history for select to authenticated
 using (public.has_feature_permission('employees') or public.has_feature_permission('payrollProfiles') or public.has_feature_permission('payroll'));
-drop policy if exists insurance_grade_insert on public.employee_insurance_grade_history;
 create policy insurance_grade_insert on public.employee_insurance_grade_history for insert to authenticated
 with check (public.has_feature_permission('employees') or public.has_feature_permission('payrollProfiles'));
-drop policy if exists insurance_grade_update on public.employee_insurance_grade_history;
 create policy insurance_grade_update on public.employee_insurance_grade_history for update to authenticated
 using (public.has_feature_permission('employees') or public.has_feature_permission('payrollProfiles'))
 with check (public.has_feature_permission('employees') or public.has_feature_permission('payrollProfiles'));
